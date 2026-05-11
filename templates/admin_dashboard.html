@@ -1,15 +1,19 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="card">
-  <h2>Admin Dashboard</h2>
-  <div class="nav">
-    <a href="/admin/members">Members</a>
-    <a href="/admin/books">Books</a>
-    <a href="/admin/issued">Issued Books</a>
-    <a href="/admin/suppliers">Suppliers</a>
-    <a href="/admin/staff">Staff</a>
-    <a href="/admin/fines">Fines</a>
-    <a href="/admin/reservations">Reservations</a>
+  <div class="page-header">
+    <div>
+      <h2>Admin Dashboard</h2>
+      <p>Quick access to all library controls.</p>
+    </div>
+  </div>
+  <div class="grid grid-3">
+    <a class="card link" href="/admin/members">Manage Members</a>
+    <a class="card link" href="/admin/books">Manage Books</a>
+    <a class="card link" href="/admin/issued">Issue Tracking</a>
+    <a class="card link" href="/admin/fines">Fines</a>
+    <a class="card link" href="/admin/reservations">Reservations</a>
+    <a class="card link" href="/admin/suppliers">Suppliers</a>
   </div>
 </div>
 {% endblock %}

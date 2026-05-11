@@ -1,7 +1,12 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="card">
-  <h2>My Reservations</h2>
+  <div class="page-header">
+    <div>
+      <h2>My Reservations</h2>
+      <p>All reservations linked to your account.</p>
+    </div>
+  </div>
   <table class="table">
     <tr><th>ID</th><th>BookID</th><th>Date</th></tr>
     {% for r in rows %}

@@ -1,16 +1,21 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="card">
-  <h2>Reservations</h2>
-  <form method="get" class="form-grid">
+  <div class="page-header">
+    <div>
+      <h2>Reservations</h2>
+      <p>Track all reservations in the system.</p>
+    </div>
+  </div>
+  <form method="get" class="toolbar">
     <input name="q" placeholder="Search by book or member" value="{{q}}">
-    <button type="submit">Search</button>
+    <button class="btn btn-outline" type="submit">Search</button>
   </form>
   <form method="post" action="/admin/reservations/add" class="form-grid">
     <input name="book_id" placeholder="BookID" required>
     <input name="member_id" placeholder="MemberID" required>
     <input type="date" name="res_date">
-    <button type="submit">Add Reservation</button>
+    <button class="btn btn-primary" type="submit">Add Reservation</button>
   </form>
   <table class="table">
     <tr><th>ID</th><th>BookID</th><th>MemberID</th><th>Date</th><th>Action</th></tr>

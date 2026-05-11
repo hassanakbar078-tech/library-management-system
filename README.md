@@ -1,17 +1,18 @@
 # Library Management System
 
-A Flask + SQLite library management system with professional UI, admin and student dashboards, and CRUD features.
+A professional Flask + SQLite library management system with admin and student dashboards, plus modern UI.
 
-## Setup
+## Important: Run with Flask
+
+Do **not** open `templates/*.html` directly in the browser. Always run the Flask app so the templates render correctly:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
 python init_db.py
 python seed_data.py
 python app.py
 ```
+
+Then open: `http://127.0.0.1:5000/`
 
 ## Demo Credentials
 
@@ -26,10 +27,3 @@ python app.py
 **Student Login:**
 - Email: `ayesha@example.com`
 - Password: `Student@123`
-
-## Routes
-
-- Admin login: `/login/admin`
-- Student login: `/login/student`
-- Admin dashboard: `/admin`
-- Student dashboard: `/student`

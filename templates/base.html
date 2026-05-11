@@ -1,21 +1,44 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Library Management</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
 </head>
 <body>
-    <div class="header">
-        <h1>Library Management System</h1>
-        <div>
+    <div class="topbar">
+        <div class="brand">Library Management System</div>
+        <div class="topbar-actions">
             {% if session.get('user') %}
-                <span>{{ session.get('user') }}</span> · <a href="/logout">Logout</a>
+                <span class="role-badge">{{ session.get('role') }}</span>
+                <span>{{ session.get('user') }}</span>
+                <a class="btn btn-outline" href="/logout">Logout</a>
             {% else %}
-                <a href="/login/admin">Admin Login</a>
+                <a class="btn btn-outline" href="/login/admin">Admin Login</a>
+                <a class="btn btn-primary" href="/login/student">Student Login</a>
             {% endif %}
         </div>
     </div>
     <div class="container">
+        {% if session.get('role') in ['Admin', 'Librarian'] %}
+        <div class="navbar">
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/members">Members</a>
+            <a href="/admin/books">Books</a>
+            <a href="/admin/issued">Issued</a>
+            <a href="/admin/suppliers">Suppliers</a>
+            <a href="/admin/staff">Staff</a>
+            <a href="/admin/fines">Fines</a>
+            <a href="/admin/reservations">Reservations</a>
+        </div>
+        {% elif session.get('role') == 'Student' %}
+        <div class="navbar">
+            <a href="/student">Dashboard</a>
+            <a href="/student/books">Browse Books</a>
+            <a href="/student/reservations">My Reservations</a>
+        </div>
+        {% endif %}
         {% block content %}{% endblock %}
     </div>
 </body>

@@ -1,17 +1,22 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="card">
-  <h2>Suppliers</h2>
-  <form method="get" class="form-grid">
+  <div class="page-header">
+    <div>
+      <h2>Suppliers</h2>
+      <p>Manage suppliers and procurement contacts.</p>
+    </div>
+  </div>
+  <form method="get" class="toolbar">
     <input name="q" placeholder="Search suppliers" value="{{q}}">
-    <button type="submit">Search</button>
+    <button class="btn btn-outline" type="submit">Search</button>
   </form>
   <form method="post" action="/admin/suppliers/add" class="form-grid">
     <input name="name" placeholder="Supplier Name" required>
     <input name="contact" placeholder="Contact Person">
     <input name="phone" placeholder="Phone">
     <input name="address" placeholder="Address">
-    <button type="submit">Add Supplier</button>
+    <button class="btn btn-primary" type="submit">Add Supplier</button>
   </form>
   <table class="table">
     <tr><th>ID</th><th>Name</th><th>Contact</th><th>Phone</th><th>Address</th><th>Action</th></tr>

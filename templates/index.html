@@ -1,11 +1,25 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="card">
-  <h2>Welcome</h2>
-  <p>Manage books, members, issues, fines and reservations with a modern interface.</p>
-  <div class="nav">
+<div class="card hero">
+  <h2>Smart Library Management</h2>
+  <p class="small-text">Manage books, members, issues, fines, and reservations with an elegant workflow.</p>
+  <div class="navbar">
     <a href="/login/admin">Admin Login</a>
     <a href="/login/student">Student Login</a>
+  </div>
+</div>
+<div class="grid grid-3">
+  <div class="card">
+    <h3>Unified Records</h3>
+    <p class="small-text">Centralize books, suppliers, and member data in one place.</p>
+  </div>
+  <div class="card">
+    <h3>Fast Issuing</h3>
+    <p class="small-text">Track borrowings, due dates, and fines with minimal effort.</p>
+  </div>
+  <div class="card">
+    <h3>Student Access</h3>
+    <p class="small-text">Students can browse and reserve books from their dashboard.</p>
   </div>
 </div>
 {% endblock %}

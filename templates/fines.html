@@ -1,10 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="card">
-  <h2>Fines</h2>
-  <form method="get" class="form-grid">
+  <div class="page-header">
+    <div>
+      <h2>Fines</h2>
+      <p>Track and manage late return payments.</p>
+    </div>
+  </div>
+  <form method="get" class="toolbar">
     <input name="q" placeholder="Search by issue or status" value="{{q}}">
-    <button type="submit">Search</button>
+    <button class="btn btn-outline" type="submit">Search</button>
   </form>
   <form method="post" action="/admin/fines/add" class="form-grid">
     <input name="issue_id" placeholder="IssueID" required>
@@ -14,7 +19,7 @@
       <option>Pending</option>
       <option>Paid</option>
     </select>
-    <button type="submit">Add Fine</button>
+    <button class="btn btn-primary" type="submit">Add Fine</button>
   </form>
   <table class="table">
     <tr><th>ID</th><th>IssueID</th><th>Amount</th><th>FineDate</th><th>Status</th><th>Action</th></tr>

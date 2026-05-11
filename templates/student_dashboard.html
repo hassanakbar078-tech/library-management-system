@@ -1,10 +1,15 @@
 {% extends 'base.html' %}
 {% block content %}
 <div class="card">
-  <h2>Student Dashboard</h2>
-  <div class="nav">
-    <a href="/student/books">Browse Books</a>
-    <a href="/student/reservations">My Reservations</a>
+  <div class="page-header">
+    <div>
+      <h2>Student Dashboard</h2>
+      <p>Browse available books and check your reservations.</p>
+    </div>
+  </div>
+  <div class="grid grid-2">
+    <a class="card link" href="/student/books">Browse Books</a>
+    <a class="card link" href="/student/reservations">My Reservations</a>
   </div>
 </div>
 {% endblock %}
