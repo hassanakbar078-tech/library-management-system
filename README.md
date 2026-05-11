@@ -14,6 +14,17 @@ python app.py
 
 Then open: `http://127.0.0.1:5000/`
 
+## Fix for "no such table" errors
+
+If you see `sqlite3.OperationalError: no such table`, delete any old `library.db` and recreate it:
+
+```bash
+python init_db.py
+python seed_data.py
+```
+
+Make sure you run the commands from the same folder as `app.py`.
+
 ## Demo Credentials
 
 **Admin Login:**

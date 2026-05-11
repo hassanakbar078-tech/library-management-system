@@ -1,7 +1,9 @@
 from werkzeug.security import generate_password_hash
 import sqlite3
+import os
 
-DB_NAME = "library.db"
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DB_NAME = os.path.join(BASE_DIR, "library.db")
 
 
 def seed():
