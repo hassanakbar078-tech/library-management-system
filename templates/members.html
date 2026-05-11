@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Members</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search by name, email, phone" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/members/add" class="form-grid">
+    <input name="name" placeholder="Name" required>
+    <input name="class" placeholder="Class">
+    <input name="section" placeholder="Section">
+    <input name="phone" placeholder="Phone">
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <button type="submit">Add Member</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>Name</th><th>Class</th><th>Section</th><th>Phone</th><th>Email</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.MemberID}}</td>
+      <td>{{r.Name}}</td>
+      <td>{{r.Class}}</td>
+      <td>{{r.Section}}</td>
+      <td>{{r.Phone}}</td>
+      <td>{{r.Email}}</td>
+      <td><a class="link" href="/admin/members/edit/{{r.MemberID}}">Edit</a> | <a class="link" href="/admin/members/delete/{{r.MemberID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

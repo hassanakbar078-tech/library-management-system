@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Staff</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search by username or role" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/staff/add" class="form-grid">
+    <input name="username" placeholder="Username" required>
+    <input name="password" type="password" placeholder="Password" required>
+    <select name="role">
+      <option>Admin</option>
+      <option>Librarian</option>
+    </select>
+    <button type="submit">Add Staff</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>Username</th><th>Role</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.StaffID}}</td>
+      <td>{{r.Username}}</td>
+      <td>{{r.Role}}</td>
+      <td><a class="link" href="/admin/staff/edit/{{r.StaffID}}">Edit</a> | <a class="link" href="/admin/staff/delete/{{r.StaffID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

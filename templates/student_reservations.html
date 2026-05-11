@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>My Reservations</h2>
+  <table class="table">
+    <tr><th>ID</th><th>BookID</th><th>Date</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.ReservationID}}</td>
+      <td>{{r.BookID}}</td>
+      <td>{{r.ReservationDate}}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

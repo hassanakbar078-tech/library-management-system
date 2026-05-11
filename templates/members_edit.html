@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Member</h2>
+  <form method="post" action="/admin/members/update/{{row.MemberID}}" class="form-grid">
+    <input name="name" value="{{row.Name}}" required>
+    <input name="class" value="{{row.Class}}">
+    <input name="section" value="{{row.Section}}">
+    <input name="phone" value="{{row.Phone}}">
+    <input name="email" value="{{row.Email}}" required>
+    <input name="password" type="password" placeholder="New Password (optional)">
+    <button type="submit">Update Member</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Issued Books</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search by status, book or member" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/issued/add" class="form-grid">
+    <input name="book_id" placeholder="BookID" required>
+    <input name="member_id" placeholder="MemberID" required>
+    <input type="date" name="issue_date" required>
+    <input type="date" name="due_date" required>
+    <input type="date" name="return_date">
+    <select name="status">
+      <option>Issued</option>
+      <option>Returned</option>
+      <option>Overdue</option>
+    </select>
+    <button type="submit">Add Issue</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>BookID</th><th>MemberID</th><th>IssueDate</th><th>DueDate</th><th>ReturnDate</th><th>Status</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.IssueID}}</td>
+      <td>{{r.BookID}}</td>
+      <td>{{r.MemberID}}</td>
+      <td>{{r.IssueDate}}</td>
+      <td>{{r.DueDate}}</td>
+      <td>{{r.ReturnDate}}</td>
+      <td><span class="badge">{{r.Status}}</span></td>
+      <td><a class="link" href="/admin/issued/edit/{{r.IssueID}}">Edit</a> | <a class="link" href="/admin/issued/delete/{{r.IssueID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

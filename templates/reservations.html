@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Reservations</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search by book or member" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/reservations/add" class="form-grid">
+    <input name="book_id" placeholder="BookID" required>
+    <input name="member_id" placeholder="MemberID" required>
+    <input type="date" name="res_date">
+    <button type="submit">Add Reservation</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>BookID</th><th>MemberID</th><th>Date</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.ReservationID}}</td>
+      <td>{{r.BookID}}</td>
+      <td>{{r.MemberID}}</td>
+      <td>{{r.ReservationDate}}</td>
+      <td><a class="link" href="/admin/reservations/edit/{{r.ReservationID}}">Edit</a> | <a class="link" href="/admin/reservations/delete/{{r.ReservationID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

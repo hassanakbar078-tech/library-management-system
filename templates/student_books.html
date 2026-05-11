@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Browse Books</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search books" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>ISBN</th><th>Available</th><th>Reserve</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.BookID}}</td>
+      <td>{{r.Title}}</td>
+      <td>{{r.Author}}</td>
+      <td>{{r.PublicationYear}}</td>
+      <td>{{r.ISBN}}</td>
+      <td>{{r.Quantity}}</td>
+      <td>
+        <form method="post" action="/student/reserve">
+          <input type="hidden" name="book_id" value="{{r.BookID}}">
+          <button type="submit">Reserve</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

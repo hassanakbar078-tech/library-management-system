@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Fine</h2>
+  <form method="post" action="/admin/fines/update/{{row.FineID}}" class="form-grid">
+    <input name="issue_id" value="{{row.IssueID}}" required>
+    <input name="amount" value="{{row.Amount}}" required>
+    <input type="date" name="fine_date" value="{{row.FineDate}}">
+    <select name="status">
+      <option {{'selected' if row.PaymentStatus=='Pending'}}>Pending</option>
+      <option {{'selected' if row.PaymentStatus=='Paid'}}>Paid</option>
+    </select>
+    <button type="submit">Update Fine</button>
+  </form>
+</div>
+{% endblock %}

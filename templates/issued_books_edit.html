@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Issued Book</h2>
+  <form method="post" action="/admin/issued/update/{{row.IssueID}}" class="form-grid">
+    <input name="book_id" value="{{row.BookID}}" required>
+    <input name="member_id" value="{{row.MemberID}}" required>
+    <input type="date" name="issue_date" value="{{row.IssueDate}}" required>
+    <input type="date" name="due_date" value="{{row.DueDate}}" required>
+    <input type="date" name="return_date" value="{{row.ReturnDate}}">
+    <select name="status">
+      <option {{'selected' if row.Status=='Issued'}}>Issued</option>
+      <option {{'selected' if row.Status=='Returned'}}>Returned</option>
+      <option {{'selected' if row.Status=='Overdue'}}>Overdue</option>
+    </select>
+    <button type="submit">Update Issue</button>
+  </form>
+</div>
+{% endblock %}

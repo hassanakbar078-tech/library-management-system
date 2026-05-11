@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Reservation</h2>
+  <form method="post" action="/admin/reservations/update/{{row.ReservationID}}" class="form-grid">
+    <input name="book_id" value="{{row.BookID}}" required>
+    <input name="member_id" value="{{row.MemberID}}" required>
+    <input type="date" name="res_date" value="{{row.ReservationDate}}">
+    <button type="submit">Update Reservation</button>
+  </form>
+</div>
+{% endblock %}

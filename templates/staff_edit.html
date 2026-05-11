@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Staff</h2>
+  <form method="post" action="/admin/staff/update/{{row.StaffID}}" class="form-grid">
+    <input name="username" value="{{row.Username}}" required>
+    <input name="password" type="password" placeholder="New Password (optional)">
+    <select name="role">
+      <option {{'selected' if row.Role=='Admin'}}>Admin</option>
+      <option {{'selected' if row.Role=='Librarian'}}>Librarian</option>
+    </select>
+    <button type="submit">Update Staff</button>
+  </form>
+</div>
+{% endblock %}

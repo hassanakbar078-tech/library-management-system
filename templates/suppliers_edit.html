@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Supplier</h2>
+  <form method="post" action="/admin/suppliers/update/{{row.SupplierID}}" class="form-grid">
+    <input name="name" value="{{row.SupplierName}}" required>
+    <input name="contact" value="{{row.ContactPerson}}">
+    <input name="phone" value="{{row.Phone}}">
+    <input name="address" value="{{row.Address}}">
+    <button type="submit">Update Supplier</button>
+  </form>
+</div>
+{% endblock %}

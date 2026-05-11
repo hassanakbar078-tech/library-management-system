@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Edit Book</h2>
+  <form method="post" action="/admin/books/update/{{row.BookID}}" class="form-grid">
+    <input name="title" value="{{row.Title}}" required>
+    <input name="author" value="{{row.Author}}">
+    <input name="year" value="{{row.PublicationYear}}">
+    <input name="isbn" value="{{row.ISBN}}">
+    <input name="supplier" value="{{row.SupplierID}}">
+    <input name="quantity" value="{{row.Quantity}}">
+    <button type="submit">Update Book</button>
+  </form>
+</div>
+{% endblock %}

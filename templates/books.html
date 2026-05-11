@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Books</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search by title, author, ISBN" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/books/add" class="form-grid">
+    <input name="title" placeholder="Title" required>
+    <input name="author" placeholder="Author">
+    <input name="year" placeholder="Year">
+    <input name="isbn" placeholder="ISBN">
+    <input name="supplier" placeholder="SupplierID">
+    <input name="quantity" placeholder="Quantity">
+    <button type="submit">Add Book</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>Title</th><th>Author</th><th>Year</th><th>ISBN</th><th>SupplierID</th><th>Qty</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.BookID}}</td>
+      <td>{{r.Title}}</td>
+      <td>{{r.Author}}</td>
+      <td>{{r.PublicationYear}}</td>
+      <td>{{r.ISBN}}</td>
+      <td>{{r.SupplierID}}</td>
+      <td>{{r.Quantity}}</td>
+      <td><a class="link" href="/admin/books/edit/{{r.BookID}}">Edit</a> | <a class="link" href="/admin/books/delete/{{r.BookID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

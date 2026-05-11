@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Suppliers</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search suppliers" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/suppliers/add" class="form-grid">
+    <input name="name" placeholder="Supplier Name" required>
+    <input name="contact" placeholder="Contact Person">
+    <input name="phone" placeholder="Phone">
+    <input name="address" placeholder="Address">
+    <button type="submit">Add Supplier</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>Name</th><th>Contact</th><th>Phone</th><th>Address</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.SupplierID}}</td>
+      <td>{{r.SupplierName}}</td>
+      <td>{{r.ContactPerson}}</td>
+      <td>{{r.Phone}}</td>
+      <td>{{r.Address}}</td>
+      <td><a class="link" href="/admin/suppliers/edit/{{r.SupplierID}}">Edit</a> | <a class="link" href="/admin/suppliers/delete/{{r.SupplierID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

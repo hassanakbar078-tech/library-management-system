@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+  <h2>Fines</h2>
+  <form method="get" class="form-grid">
+    <input name="q" placeholder="Search by issue or status" value="{{q}}">
+    <button type="submit">Search</button>
+  </form>
+  <form method="post" action="/admin/fines/add" class="form-grid">
+    <input name="issue_id" placeholder="IssueID" required>
+    <input name="amount" placeholder="Amount" required>
+    <input type="date" name="fine_date">
+    <select name="status">
+      <option>Pending</option>
+      <option>Paid</option>
+    </select>
+    <button type="submit">Add Fine</button>
+  </form>
+  <table class="table">
+    <tr><th>ID</th><th>IssueID</th><th>Amount</th><th>FineDate</th><th>Status</th><th>Action</th></tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{r.FineID}}</td>
+      <td>{{r.IssueID}}</td>
+      <td>{{r.Amount}}</td>
+      <td>{{r.FineDate}}</td>
+      <td><span class="badge">{{r.PaymentStatus}}</span></td>
+      <td><a class="link" href="/admin/fines/edit/{{r.FineID}}">Edit</a> | <a class="link" href="/admin/fines/delete/{{r.FineID}}">Delete</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}
