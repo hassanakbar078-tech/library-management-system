@@ -27,6 +27,23 @@ def seed():
     )
 
     conn.execute(
+        "INSERT INTO members (Name, Class, Section, Phone, Email, Password) VALUES (?,?,?,?,?,?)",
+        ("Hassan Ali", "BSCS", "A", "03001198000", "hassanali1198@gmail.com", generate_password_hash("Hassanali@6151198"))
+    )
+    conn.execute(
+        "INSERT INTO members (Name, Class, Section, Phone, Email, Password) VALUES (?,?,?,?,?,?)",
+        ("Ahsan Iqbal", "BSCS", "B", "03050535000", "ahsaniqbal0535@gmail.com", generate_password_hash("Ahsaniqbal@0535"))
+    )
+    conn.execute(
+        "INSERT INTO members (Name, Class, Section, Phone, Email, Password) VALUES (?,?,?,?,?,?)",
+        ("Umer Akram", "BSIT", "A", "03002195000", "umer2195.com", generate_password_hash("Umerakram@2195"))
+    )
+    conn.execute(
+        "INSERT INTO members (Name, Class, Section, Phone, Email, Password) VALUES (?,?,?,?,?,?)",
+        ("Khadilah", "BSCS", "C", "03001740000", "khadijah0174@gmail.com", generate_password_hash("Khadijah@0174"))
+    )
+
+    conn.execute(
         "INSERT INTO suppliers (SupplierName, ContactPerson, Phone, Address) VALUES (?,?,?,?)",
         ("City Books", "Hassan Ali", "021-555-0101", "Karachi")
     )
