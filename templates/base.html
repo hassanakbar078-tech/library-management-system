@@ -15,8 +15,8 @@
                 <span>{{ session.get('user') }}</span>
                 <a class="btn btn-outline" href="/logout">Logout</a>
             {% else %}
-                <a class="btn btn-outline" href="/login/admin">Admin Login</a>
-                <a class="btn btn-primary" href="/login/student">Student Login</a>
+                <a class="btn {% if request.path == '/login/admin' %}btn-primary{% else %}btn-outline{% endif %}" href="/login/admin">Admin Login</a>
+                <a class="btn {% if request.path == '/login/student' %}btn-primary{% else %}btn-outline{% endif %}" href="/login/student">Student Login</a>
             {% endif %}
         </div>
     </div>

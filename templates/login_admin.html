@@ -1,13 +1,42 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="card auth-card">
-  <h2>Admin Login</h2>
-  <p class="small-text">Access the admin dashboard with your credentials.</p>
-  <form method="post" class="form-grid">
-    <input name="username" placeholder="Username" required>
-    <input name="password" type="password" placeholder="Password" required>
-    <button class="btn btn-primary" type="submit">Login</button>
-  </form>
-  {% if error %}<p style="color:#dc2626">{{ error }}</p>{% endif %}
+<div class="login-page">
+  <div class="login-shell">
+    <div class="login-illustration" aria-hidden="true">
+      <svg viewBox="0 0 320 320" role="img" focusable="false">
+        <defs>
+          <linearGradient id="bookFade" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d7e6ff" />
+            <stop offset="100%" stop-color="#f5f8ff" />
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="160" r="150" fill="#e8f1ff" />
+        <rect x="30" y="170" width="260" height="110" rx="18" fill="url(#bookFade)" />
+        <rect x="48" y="188" width="60" height="80" rx="10" fill="#c7d7f8" />
+        <rect x="118" y="188" width="60" height="80" rx="10" fill="#d5e1fb" />
+        <rect x="188" y="188" width="60" height="80" rx="10" fill="#cfe0ff" />
+        <rect x="76" y="86" width="40" height="70" rx="10" fill="#c7d7f8" />
+        <rect x="126" y="76" width="50" height="80" rx="12" fill="#d5e1fb" />
+        <rect x="188" y="86" width="36" height="70" rx="10" fill="#cfe0ff" />
+        <circle cx="126" cy="150" r="28" fill="#f7b89b" />
+        <rect x="92" y="176" width="70" height="90" rx="28" fill="#9ec5ff" />
+        <rect x="80" y="188" width="50" height="70" rx="20" fill="#82afff" />
+        <rect x="136" y="196" width="60" height="70" rx="20" fill="#7da7f4" />
+        <rect x="92" y="236" width="70" height="20" rx="8" fill="#3566dc" />
+      </svg>
+    </div>
+    <div class="login-card">
+      <h2>Admin Login</h2>
+      <p class="small-text">Access the admin dashboard with your credentials.</p>
+      <form method="post" class="login-form">
+        <label class="form-label" for="admin-username">Username</label>
+        <input id="admin-username" name="username" type="text" placeholder="Username" required class="login-input">
+        <label class="form-label" for="admin-password">Password</label>
+        <input id="admin-password" name="password" type="password" placeholder="Password" required class="login-input">
+        <button class="btn btn-primary login-button" type="submit">Login</button>
+      </form>
+      {% if error %}<p class="error-text">{{ error }}</p>{% endif %}
+    </div>
+  </div>
 </div>
 {% endblock %}
